@@ -1,7 +1,8 @@
 const sites = [
     ['youtube.com', handleYouTube],
     ['chatgpt.com', handleChatGPT],
-    ['github.com', handleGithub]
+    ['github.com', handleGithub],
+    ['fifa.com', handleFifaVideoQuality]
 ];
 
 
@@ -35,6 +36,15 @@ function handleChatGPT() {
 function handleGithub() {
     console.log('you are on github');
 }
+
+function handleFifaVideoQuality() {
+    setInterval(() => {
+        console.log("enforcing");
+        const i = [...document.querySelectorAll("#vjs_video_1 .theo-submenu .vjs-menu-content .vjs-menu-item")].find(e => e.getAttribute("aria-label")?.includes("Set video quality to 1080p"));
+        i ? i.classList.contains("vjs-selected") || (i.click(), console.log("⚡ forcing to 1080p", i.innerText.replace(/\n/g, " "))) : console.warn("⚠️ 1080p not found");
+    }, 3000);
+}
+
 
 
 const domain = location.hostname;
