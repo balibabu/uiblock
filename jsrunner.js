@@ -48,4 +48,8 @@ function handleFifaVideoQuality() {
 
 
 const domain = location.hostname;
-sites.forEach(site => site[0] === domain && site[1]());
+sites.forEach(([siteDomain, handler]) => {
+    if (domain === siteDomain || domain.endsWith('.' + siteDomain)) {
+        handler();
+    }
+});
