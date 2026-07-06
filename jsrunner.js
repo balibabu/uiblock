@@ -45,6 +45,25 @@ function handleFifaVideoQuality() {
     }, 3000);
 }
 
+function videoPlayer() {
+    console.log('video player script loaded')
+    window.addEventListener('keydown', (e) => {
+        const video = document.querySelector('video');
+        if (!video) return;
+
+        if (e.key === 'ArrowRight') {
+            e.stopImmediatePropagation(); // Stops Chrome's native minute-long jump
+            e.preventDefault();
+            video.currentTime = Math.min(video.duration, video.currentTime + 5);
+        }
+        if (e.key === 'ArrowLeft') {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            video.currentTime = Math.max(0, video.currentTime - 5);
+        }
+    }, true); // The "true" here forces our script to run BEFORE Chrome's default logic
+}
+
 
 
 const domain = location.hostname;
@@ -53,3 +72,5 @@ sites.forEach(([siteDomain, handler]) => {
         handler();
     }
 });
+
+videoPlayer();
