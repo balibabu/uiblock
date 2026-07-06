@@ -54,7 +54,7 @@ function videoPlayer() {
         if (e.key === 'ArrowRight') {
             e.stopImmediatePropagation(); // Stops Chrome's native minute-long jump
             e.preventDefault();
-            video.currentTime = Math.min(video.duration, video.currentTime + 5);
+            video.currentTime = Math.min(video.duration, video.currentTime + 15);
         }
         if (e.key === 'ArrowLeft') {
             e.stopImmediatePropagation();
