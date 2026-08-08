@@ -61,6 +61,20 @@ function videoPlayer() {
             e.preventDefault();
             video.currentTime = Math.max(0, video.currentTime - 5);
         }
+
+        // Speed control: +/- changes playback rate by 0.25
+        if (e.key === '+' || e.key === '=') {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            video.playbackRate = Math.min(16, Math.round((video.playbackRate + 0.25) * 100) / 100);
+            console.log('▶️ speed:', video.playbackRate);
+        }
+        if (e.key === '-' || e.key === '_') {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            video.playbackRate = Math.max(0.0625, Math.round((video.playbackRate - 0.25) * 100) / 100);
+            console.log('▶️ speed:', video.playbackRate);
+        }
     }, true); // The "true" here forces our script to run BEFORE Chrome's default logic
 }
 
